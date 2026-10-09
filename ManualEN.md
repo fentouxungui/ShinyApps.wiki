@@ -200,7 +200,10 @@ apps:
     name: My App
     author: "Your Name"
     description: "..."
-    homepage: "https://github.com/your-name/my-app"
+    homepage: "https://github.com/your-name/my-app"   # About > Visit Website; also the card name link target
+    docs: "https://your-name.github.io/my-app/"        # optional; Help > Documentation
+    email: "you@example.org"                           # optional; About > Email
+    copyright: "(c) 2026 Your Name"                    # optional; About text
     license: "MIT"
     icon: "https://fentouxungui.github.io/ShinyApps/icons/my-app.png"
     r_version: "4.6.1"
@@ -209,6 +212,7 @@ apps:
 - `id` must equal the bundle's `APP_ID`;
 - `repo` must let `gh api repos/<repo>/releases/latest` reach the latest Release;
 - `icon` is an **absolute URL** (in store mode the icon comes from the catalog, not from `_shinyelectron.yml`).
+- `homepage` / `docs` / `email` / `author` / `copyright` fill the running app's **Help / About**; unset values fall back to the shell's own, or the item is omitted.
 
 #### Step 5: refresh the catalog
 
@@ -413,17 +417,21 @@ The launcher is in **store mode**: it renders a card grid (name / description / 
 4. **Unzip**: built-in zero-dependency ZIP extractor (Node `zlib` only; stored/deflate + ZIP64 + zip-slip protection) to `apps/<id>/<version>/`;
 5. **Install deps**: copy packages from `rlib/` missing in the shared lib into `<userData>/lib`, same version -> `refs+1`; version conflict -> private lib;
 6. Write `state.json`.
+7. **Feedback**: the card shows the current step (`downloading %` → `verifying size` → `verifying checksum` → `unpacking` → `linking packages`); on failure it shows **which step failed and why** — e.g. `Install failed at step "verify": size mismatch (catalog N bytes, downloaded M bytes)` — and the message persists until the next attempt.
 
 ### 4.3 Run / return / process cleanup
 
 - At runtime `R_LIBS = private lib : shared lib`, starting `app/app.R` with the **portable R** (reusing `native-r.js`).
 - Returning to the launcher (menu / `Ctrl+L` / in-app back) does: **confirm unsaved work first** -> on confirm `stop()` the **whole R process tree** (Windows `taskkill /PID <pid> /T /F`) -> wait for `status.phase === 'app_exit'` or a timeout fallback -> load the launcher.
 - Only one app backend runs at a time. On the launcher, the `Apps` menu is hidden (avoids a meaningless "Back to Launcher").
+- **Card name → homepage**: hovering an app name shows “click to learn more”; clicking it opens the app's catalog `homepage` in the default browser. Apps without a `homepage` show a plain, non-clickable name.
+- **Per-app Help / About**: while an app runs, the App-menu label, Help > Documentation, and the About dialog use that app's `name` / `version` / `description` / `author` / `copyright` / `homepage` / `email` / `docs`; on the launcher they fall back to the shell (ShinyApps).
 
 ### 4.4 Updates
 
-- **Shell update**: `About -> Check for Updates` or a startup check; `electron-updater` reads the Release `latest*.yml`, compares versions, downloads (`.blockmap` delta), and runs `quitAndInstall()` on quit for a silent overwrite. **Caveat: unsigned builds download but fail to install**.
+- **Shell update**: checked at startup and, on the launcher, via `About -> Check for Updates`; `electron-updater` reads the Release `latest*.yml`, compares versions, downloads (`.blockmap` delta), and runs `quitAndInstall()` on quit for a silent overwrite. **Caveat: unsigned builds download but fail to install**.
 - **App update**: catalog version > installed version -> the card shows `Update`; clicking stops the backend -> download -> verify -> unpack to a new version dir -> atomic switch -> recompute ref counts -> delete the old dir. When done, `main.js`'s `done` event carries `op`, and `launcher.html` optimistically clears `Update` (so a delayed/missed echo no longer leaves a stale button).
+  - While a catalog app is running, `Help -> About -> Check for Updates` targets **that app** (same catalog version as the card's `Update`): if newer and confirmed, it stops the app, returns to the launcher, and runs the update (progress/failure shown on the card).
 
 ### 4.5 Uninstall
 
@@ -580,9 +588,12 @@ apps:
   - id: <lowercase unique id>
     repo: <owner/repo>            # gh api fetches the latest release
     name: <display name>
-    author: <author>
-    description: <description>
-    homepage: <URL>
+    author: <author>              # About text
+    description: <description>    # About text
+    homepage: <URL>               # About > Visit Website; also the card name link target
+    docs: <URL>                   # optional; Help > Documentation
+    email: <address>              # optional; About > Email
+    copyright: <text>             # optional; About text
     license: <SPDX>
     icon: https://fentouxungui.github.io/ShinyApps/icons/<id>.png
     r_version: "4.6.1"
