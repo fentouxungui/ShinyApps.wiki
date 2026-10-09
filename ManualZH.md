@@ -209,7 +209,10 @@ apps:
     name: My App
     author: "Your Name"
     description: "..."
-    homepage: "https://github.com/your-name/my-app"
+    homepage: "https://github.com/your-name/my-app"   # About > Visit Website；同时是卡片名字链接目标
+    docs: "https://your-name.github.io/my-app/"        # 可选；Help > Documentation
+    email: "you@example.org"                           # 可选；About > Email
+    copyright: "(c) 2026 Your Name"                    # 可选；About 文本
     license: "MIT"
     icon: "https://fentouxungui.github.io/ShinyApps/icons/my-app.png"
     r_version: "4.6.1"
@@ -218,6 +221,7 @@ apps:
 - `id` 必须等于 bundle 的 `APP_ID`；
 - `repo` 必须让 `gh api repos/<repo>/releases/latest` 能拿到最新 Release；
 - `icon` 是**绝对 URL**（商店模式图标来自 catalog，而不是 `_shinyelectron.yml`）。
+- `homepage` / `docs` / `email` / `author` / `copyright` 用于填充运行中 App 的 **Help / About**；未填则回退到外壳自身的值，或该项不显示。
 
 #### 第 5 步：刷新 catalog
 
@@ -422,17 +426,21 @@ gh-pages/
 4. **解压**：内置零依赖 ZIP 解包（仅用 Node `zlib`，支持 stored/deflate + ZIP64 + zip-slip 防护），解到 `apps/<id>/<version>/`；
 5. **装依赖**：把 `rlib/` 里共享库缺失的包复制进 `<userData>/lib`，同版本 `refs+1`；版本冲突进私有库；
 6. 写 `state.json`。
+7. **反馈**：卡片显示当前步骤（`downloading %` → `verifying size` → `verifying checksum` → `unpacking` → `linking packages`）；失败时显示**哪一步出错及原因**——例如 `Install failed at step "verify": size mismatch (catalog N bytes, downloaded M bytes)`——且该提示常驻到下次安装。
 
 ### 4.3 运行 / 返回 / 进程回收
 
 - 运行时 `R_LIBS = 私有库:共享库`，用随包的**便携 R** 起 `app/app.R`（复用 `native-r.js`）。
 - 返回启动页（菜单 / `Ctrl+L` / app 内返回）都会：**先弹未保存确认** → 确认后 `stop()` 杀掉**整棵 R 进程树**（Windows `taskkill /PID <pid> /T /F`）→ 等 `status.phase === 'app_exit'` 或超时兜底 → 加载启动页。
 - 同一时刻只有一个 App 后端。启动页时 `Apps` 菜单被隐藏（避免无意义的「Back to Launcher」）。
+- **卡片名字 → 主页**：鼠标悬停 App 名字显示 “click to learn more”，点击用默认浏览器打开该 App 的 catalog `homepage`；没有 `homepage` 的 App 名字不可点击。
+- **按 App 的 Help/About**：运行某 App 时，App 菜单标签、Help ▸ Documentation 与 About 弹窗使用该 App 的 `name` / `version` / `description` / `author` / `copyright` / `homepage` / `email` / `docs`；启动页时回退为外壳（ShinyApps）。
 
 ### 4.4 更新
 
-- **壳更新**：`About → Check for Updates` 或启动检查；`electron-updater` 拉 Release 的 `latest*.yml` 比对，下载（`.blockmap` 差量），退出时 `quitAndInstall()` 静默覆盖。**注意：未签名会下载成功但安装失败**。
+- **壳更新**：启动时检查；在启动页通过 `About → Check for Updates` 检查；`electron-updater` 拉 Release 的 `latest*.yml` 比对，下载（`.blockmap` 差量），退出时 `quitAndInstall()` 静默覆盖。**注意：未签名会下载成功但安装失败**。
 - **App 更新**：catalog 版本 > 本地版本 → 卡片出现 `Update`；点击后停后端 → 下载 → 校验 → 解到新版本目录 → 原子切换 → 重算引用计数 → 删旧目录。完成后 `main.js` 的 `done` 事件带 `op`，`launcher.html` 乐观清除 `Update`（避免旧的回显丢失导致按钮不消失）。
+  - 在 App 内运行时，`Help → About → Check for Updates` 检查的是**该 App**（与卡片 `Update` 同源）：若有新版并确认，会停掉 App、回到启动页并执行更新（进度/失败显示在卡片上）。
 
 ### 4.5 卸载
 
@@ -589,9 +597,12 @@ apps:
   - id: <小写唯一 id>
     repo: <owner/repo>            # gh api 拉 latest release
     name: <显示名>
-    author: <作者>
-    description: <描述>
-    homepage: <URL>
+    author: <作者>                # About 文本
+    description: <描述>           # About 文本
+    homepage: <URL>               # About > Visit Website；同时是卡片名字链接目标
+    docs: <URL>                   # 可选；Help > Documentation
+    email: <地址>                 # 可选；About > Email
+    copyright: <文本>             # 可选；About 文本
     license: <SPDX>
     icon: https://fentouxungui.github.io/ShinyApps/icons/<id>.png
     r_version: "4.6.1"
