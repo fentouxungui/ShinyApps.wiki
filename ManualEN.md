@@ -25,10 +25,7 @@
 
 ## 0. What this is
 
-**ShinyApps is an Electron desktop shell/launcher** that aggregates several R/Shiny apps into a single launcher page where users can **install, run, update, and uninstall** each app on demand. Two apps are integrated today:
-
-- **SeuratExplorer** — exploration of Seurat single-cell data
-- **scConvertShiny** — single-cell format conversion (h5ad / h5Seurat / Loom / MuData / Seurat / SingleCellExperiment / Zarr, etc.)
+**ShinyApps is an Electron desktop shell/launcher** that aggregates several R/Shiny apps into a single launcher page where users can **install, run, update, and uninstall** each app on demand. The current list of integrated apps — with description, version, supported platforms, license, and availability — is in the **live app catalog** (<https://fentouxungui.github.io/ShinyApps/>), regenerated automatically on every publish; the machine-readable manifest is [`catalog.json`](https://fentouxungui.github.io/ShinyApps/catalog.json).
 
 It is built on a fork of the open-source [shinyelectron](https://github.com/coatless-rpkg/shinyelectron): **[`fentouxungui/shinyelectron@multi-app-store`](https://github.com/fentouxungui/shinyelectron/tree/multi-app-store)**.
 
