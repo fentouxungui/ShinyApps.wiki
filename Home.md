@@ -19,15 +19,17 @@
 
 ## 📦 Included apps / 已集成应用
 
-| App | Description | 描述 |
-|---|---|---|
-| [SeuratExplorer](https://github.com/fentouxungui/SeuratExplorer) | Explore scRNA-seq data processed in Seurat | Seurat 单细胞数据探索 |
-| [scConvertShiny](https://github.com/fentouxungui/scConvertShiny) | Convert single-cell formats (h5ad / h5Seurat / Loom / MuData / Seurat / SCE / Zarr) | 单细胞格式转换 |
+The full list of integrated apps — description, version, supported platforms, license and availability — lives in the **live app catalog** (regenerated automatically on every publish):
+
+所有可用应用（描述、版本、支持平台、许可与是否可用）见 **在线应用目录**（每次发布自动更新）：
+
+👉 **<https://fentouxungui.github.io/ShinyApps/>**
 
 ---
 
 ## 🔗 Quick links / 快速链接
 
+- [Live app catalog / 在线应用目录](https://fentouxungui.github.io/ShinyApps/)
 - [Download installers (Releases)](https://github.com/fentouxungui/ShinyApps/releases)
 - [Repository README](https://github.com/fentouxungui/ShinyApps#readme)
 - [App catalog (catalog.json)](https://fentouxungui.github.io/ShinyApps/catalog.json)
@@ -46,4 +48,3 @@
 - Known limits & roadmap / 已知限制与路线图
 
 👉 Read it in **[English](ManualEN)** or **[中文](ManualZH)**.
-
