@@ -34,10 +34,7 @@ GitHub Wiki 没有内置多语言，用以下任一种方式即可：
 
 ## 0. 这是什么
 
-**ShinyApps 是一个 Electron 桌面「外壳 / 启动器」**，把多个 R/Shiny 应用聚合到一个启动页里，用户可以按需**安装、运行、更新、卸载**每个 App。目前集成两个 App：
-
-- **SeuratExplorer** —— 单细胞 Seurat 数据探索
-- **scConvertShiny** —— 单细胞格式转换（h5ad / h5Seurat / Loom / MuData / Seurat / SingleCellExperiment / Zarr 等）
+**ShinyApps 是一个 Electron 桌面「外壳 / 启动器」**，把多个 R/Shiny 应用聚合到一个启动页里，用户可以按需**安装、运行、更新、卸载**每个 App。当前可用应用（含描述、版本、支持平台、许可与是否可用）见 **在线应用目录**（<https://fentouxungui.github.io/ShinyApps/>），每次发布自动重新生成；机器可读清单为 [`catalog.json`](https://fentouxungui.github.io/ShinyApps/catalog.json)。
 
 它基于开源项目 [shinyelectron](https://github.com/coatless-rpkg/shinyelectron) 的一个分支：**[`fentouxungui/shinyelectron@multi-app-store`](https://github.com/fentouxungui/shinyelectron/tree/multi-app-store)**。
 
