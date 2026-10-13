@@ -133,6 +133,8 @@ GitHub Wiki 没有内置多语言，用以下任一种方式即可：
 
 ### 2.3 方式 A · 逐步操作
 
+> **自动化捷径：** 下列步骤可由可复用工具包 **[fentouxungui/shinyapps-onboarding](https://github.com/fentouxungui/shinyapps-onboarding)** 全程自动完成——fork、bundle 工作流、tag/release、catalog 登记 + 图标、以及上游 PR。内含双模式 workflow 模板（扁平 app 与 R 包 app）、catalog 条目片段、驱动脚本与两个真实示例。
+
 #### 第 1 步：准备入口代码
 
 在 App 仓库里确定一段入口（下面以 SeuratExplorer 为例，CI 会把它写成 bundle 里的 `app/app.R`）：

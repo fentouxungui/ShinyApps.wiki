@@ -124,6 +124,8 @@ Route **A** is described first.
 
 ### 2.3 Route A, step by step
 
+> **Automation shortcut:** the steps below are fully automated by the reusable toolkit **[fentouxungui/shinyapps-onboarding](https://github.com/fentouxungui/shinyapps-onboarding)** -- fork, bundle workflow, tag/release, catalog entry + icon, and the upstream PR. It ships a dual-mode workflow template (flat app and R-package app), the app metadata snippet, a driver script, and two real examples.
+
 #### Step 1: prepare the entry code
 
 Decide on an entry in your app repo (the CI writes it to `app/app.R` inside the bundle). SeuratExplorer's example:
