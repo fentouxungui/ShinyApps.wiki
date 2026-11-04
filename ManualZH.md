@@ -1,10 +1,10 @@
-# ShinyApps 使用手册
+# ShinyApps Store 使用手册
 
 [English](ManualEN) | **中文**
 
 > 面向两个读者：**(A) App 开发者** —— 如何把你开发的 Shiny App 接入 ShinyApps；**(B) ShinyApps 维护者** —— 整个系统的运行过程、每个 workflow 的职责、发布与排障。
 >
-> 英文版见 [ShinyApps User Manual (EN)](ManualEN)。本文档基于 2026-09/10 的实机开发与验收记录整理，并对照当前仓库状态核对。建议放到 GitHub Wiki 时按下方「建议的 Wiki 页面拆分」拆成多页。
+> 英文版见 [ShinyApps Store User Manual (EN)](ManualEN)。本文档基于 2026-09/10 的实机开发与验收记录整理，并对照当前仓库状态核对。建议放到 GitHub Wiki 时按下方「建议的 Wiki 页面拆分」拆成多页。
 
 ---
 
@@ -34,7 +34,7 @@ GitHub Wiki 没有内置多语言，用以下任一种方式即可：
 
 ## 0. 这是什么
 
-**ShinyApps 是一个 Electron 桌面「外壳 / 启动器」**，把多个 R/Shiny 应用聚合到一个启动页里，用户可以按需**安装、运行、更新、卸载**每个 App。当前可用应用（含描述、版本、支持平台、许可与是否可用）见 **在线应用目录**（<https://fentouxungui.github.io/ShinyApps/>），每次发布自动重新生成；机器可读清单为 [`catalog.json`](https://fentouxungui.github.io/ShinyApps/catalog.json)。
+**ShinyApps Store 是一个 Electron 桌面「外壳 / 启动器」**，把多个 R/Shiny 应用聚合到一个启动页里，用户可以按需**安装、运行、更新、卸载**每个 App。当前可用应用（含描述、版本、支持平台、许可与是否可用）见 **在线应用目录**（<https://fentouxungui.github.io/ShinyApps/>），每次发布自动重新生成；机器可读清单为 [`catalog.json`](https://fentouxungui.github.io/ShinyApps/catalog.json)。
 
 它基于开源项目 [shinyelectron](https://github.com/coatless-rpkg/shinyelectron) 的一个分支：**[`fentouxungui/shinyelectron@multi-app-store`](https://github.com/fentouxungui/shinyelectron/tree/multi-app-store)**。
 
@@ -79,7 +79,7 @@ GitHub Wiki 没有内置多语言，用以下任一种方式即可：
 
 ## 1. 快速上手（用户）
 
-1. 从 [ShinyApps Releases](https://github.com/fentouxungui/ShinyApps/releases) 下载 `shinyapps-Setup-<ver>-x64.exe`（Windows）或 `.dmg`（macOS）并安装。
+1. 从 [ShinyApps Store Releases](https://github.com/fentouxungui/ShinyApps/releases) 下载 `shinyapps-Setup-<ver>-x64.exe`（Windows）或 `.dmg`（macOS）并安装。
 2. 打开 **ShinyApps** → 显示**启动页**（卡片网格）。
 3. 每张卡片有状态按钮：`Install` → 进度 → `Run` / `Uninstall`；有新版时出现 `Update`。
 4. 运行 App 后，回启动页用 **Apps → Back to Launcher**（或 `Ctrl+L`）；会先弹「未保存分析将丢失」确认。
@@ -105,7 +105,7 @@ GitHub Wiki 没有内置多语言，用以下任一种方式即可：
 
 ---
 
-## 2. 开发者指南：如何把你的 App 接入 ShinyApps
+## 2. 开发者指南：如何把你的 App 接入 ShinyApps Store
 
 ### 2.1 两种接入方式
 
@@ -197,7 +197,7 @@ PLATFORM ∈ {win-x64, win-arm64, mac-x64, mac-arm64, linux-x64}
 
 > 只推 tag **不会**自动触发 bundle workflow（默认只跑 standalone 的 `build-desktop.yml`，而 `GITHUB_TOKEN` 创建的 Release 不会级联触发）。要特定行为可改成 `release: published` 触发（现网即如此）或 `workflow_run`。
 
-#### 第 4 步：在 ShinyApps 登记 App
+#### 第 4 步：在 ShinyApps Store 登记 App
 
 编辑 `ShinyApps/catalog/apps.yml`，追加一项：
 
@@ -232,7 +232,7 @@ https://fentouxungui.github.io/ShinyApps/catalog.json
 
 #### 第 6 步：客户端验证
 
-重启 ShinyApps 壳 → 启动页出现新卡片 → `Install` → 进度 → `Run`。
+重启 ShinyApps Store 壳 → 启动页出现新卡片 → `Install` → 进度 → `Run`。
 
 > **建议**：在 App 自己的 bundle workflow 末尾加一步 `repository_dispatch`（`types: [bundle-updated]`）通知 ShinyApps 刷新 catalog（`publish-catalog.yml` 已监听该事件）。否则每次发新 bundle 后需等 10 分钟定时任务或手动跑。
 
