@@ -1,8 +1,8 @@
-# ShinyApps User Manual
+# ShinyApps Store User Manual
 
 **English** | [中文](ManualZH)
 
-> For two audiences: **(A) App developers** — how to bring your Shiny app into ShinyApps; **(B) ShinyApps maintainers** — how the system runs, what each workflow does, and how to release and troubleshoot.
+> For two audiences: **(A) App developers** — how to bring your Shiny app into ShinyApps; **(B) ShinyApps Store maintainers** — how the system runs, what each workflow does, and how to release and troubleshoot.
 >
 > Compiled from the 2026-09/10 development and acceptance records and verified against the current repositories. When you publish this on the GitHub Wiki, split it into the pages suggested below.
 
@@ -25,7 +25,7 @@
 
 ## 0. What this is
 
-**ShinyApps is an Electron desktop shell/launcher** that aggregates several R/Shiny apps into a single launcher page where users can **install, run, update, and uninstall** each app on demand. The current list of integrated apps — with description, version, supported platforms, license, and availability — is in the **live app catalog** (<https://fentouxungui.github.io/ShinyApps/>), regenerated automatically on every publish; the machine-readable manifest is [`catalog.json`](https://fentouxungui.github.io/ShinyApps/catalog.json).
+**ShinyApps Store is an Electron desktop shell/launcher** that aggregates several R/Shiny apps into a single launcher page where users can **install, run, update, and uninstall** each app on demand. The current list of integrated apps — with description, version, supported platforms, license, and availability — is in the **live app catalog** (<https://fentouxungui.github.io/ShinyApps/>), regenerated automatically on every publish; the machine-readable manifest is [`catalog.json`](https://fentouxungui.github.io/ShinyApps/catalog.json).
 
 It is built on a fork of the open-source [shinyelectron](https://github.com/coatless-rpkg/shinyelectron): **[`fentouxungui/shinyelectron@multi-app-store`](https://github.com/fentouxungui/shinyelectron/tree/multi-app-store)**.
 
@@ -70,7 +70,7 @@ It is built on a fork of the open-source [shinyelectron](https://github.com/coat
 
 ## 1. Quick start (user)
 
-1. Download `shinyapps-Setup-<ver>-x64.exe` (Windows) or `.dmg` (macOS) from [ShinyApps Releases](https://github.com/fentouxungui/ShinyApps/releases) and install it.
+1. Download `shinyapps-Setup-<ver>-x64.exe` (Windows) or `.dmg` (macOS) from [ShinyApps Store Releases](https://github.com/fentouxungui/ShinyApps/releases) and install it.
 2. Open **ShinyApps** → the **launcher** appears (a grid of cards).
 3. Each card has state buttons: `Install` → progress → `Run` / `Uninstall`; `Update` appears when a newer version exists.
 4. After running an app, go back with **Apps → Back to Launcher** (or `Ctrl+L`); it first asks "unsaved analysis will be lost".
@@ -96,7 +96,7 @@ Install dir: %LOCALAPPDATA%\Programs\shinyapps\
 
 ---
 
-## 2. Developer guide: bring your app into ShinyApps
+## 2. Developer guide: bring your app into ShinyApps Store
 
 ### 2.1 Two integration routes
 
@@ -223,7 +223,7 @@ https://fentouxungui.github.io/ShinyApps/catalog.json
 
 #### Step 6: verify on the client
 
-Restart the ShinyApps shell → the new card appears → `Install` → progress → `Run`.
+Restart the ShinyApps Store shell → the new card appears → `Install` → progress → `Run`.
 
 > **Recommended:** add a `repository_dispatch` step (`types: [bundle-updated]`) at the end of your app's bundle workflow to notify ShinyApps to refresh the catalog (`publish-catalog.yml` already listens for that event). Otherwise you must wait for the 10-minute schedule or run it manually after each new bundle.
 
@@ -262,9 +262,6 @@ ShinyApps/
 ├─ apps/
 │  ├─ seurat-explorer/app.R        # bake-in entry (Route B)
 │  └─ scconvert/app.R
-├─ dependency/                     # R source tarballs for bake-in
-│  ├─ SeuratExplorer_0.1.9.tar.gz  ├─ presto-1.1.0.tar.gz
-│  ├─ scConvertShiny_0.1.1.tar.gz  └─ scConvert-0.2.1.tar.gz
 ├─ catalog/
 │  └─ apps.yml                     # the only hand-maintained app registry
 ├─ schemas/
