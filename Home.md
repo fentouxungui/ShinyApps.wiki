@@ -1,8 +1,8 @@
-# ShinyApps
+# ShinyApps Store
 
-**ShinyApps is a desktop "app store" for R/Shiny applications.** One lightweight Electron shell installs, runs, updates, and uninstalls bundled Shiny apps on demand — each app ships as a prebuilt bundle, and R packages shared by several apps are stored only once (reference-counted).
+**ShinyApps Store is a desktop "app store" for R/Shiny applications.** One lightweight Electron shell installs, runs, updates, and uninstalls bundled Shiny apps on demand — each app ships as a prebuilt bundle, and R packages shared by several apps are stored only once (reference-counted).
 
-**ShinyApps 是一个面向 R/Shiny 应用的桌面「应用商店」。** 一个轻量 Electron 外壳，按需安装、运行、更新、卸载打包好的 Shiny 应用；多个应用共用的 R 包只存一份（引用计数）。
+**ShinyApps Store 是一个面向 R/Shiny 应用的桌面「应用商店」。** 一个轻量 Electron 外壳，按需安装、运行、更新、卸载打包好的 Shiny 应用；多个应用共用的 R 包只存一份（引用计数）。
 
 ---
 
